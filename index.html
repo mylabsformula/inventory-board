@@ -1,3 +1,4 @@
+<!-- 2026-12-04: 11/27 재고 실사(최종) 기준으로 재고 재설정 후 12월1주차(11/28–12/4) 스마트스토어 판매(김미성약사·몸짱제니약사·쀼약사·고약사 파이토좀, 약들약 NAD+, 약사피셜 리버덱스·써큐·K2, 약사임당 리버덱스, 형제약사 BQ10, 봄약사 베르베린 MS 공구) + 11번가 2건 + 이벤트 출고(파이토좀 9·BQ10 6·리버덱스 6·베르베린 MS 10) 반영, 아이허브 신규 인보이스 없음, 저장키 v43 + BUILD 20261204-01 재시드 -->
 <!-- 2026-11-27: 신규 품목 Calcium Magnesium DK(YDY-CALMAG-DK) 입고 +5,852 추가, 저장키 v42 + BUILD 20261127-03 재시드 -->
 <!-- 2026-11-27: 약들약 NAD 공구 11/26 '리버덱스 6개묶음' 옵션 193세트 = 실제 NAD 출고 → NAD −1,158(3,342), 리버덱스 +1,158(18,344), 저장키 v41 + BUILD 20261127-02 재시드 -->
 <!-- 2026-11-27: 11월4주차(11/21–11/27) 스마트스토어 판매(약들약 리버덱스·NAD+, 김미성약사·쀼약사·고약사·릴리약사 파이토좀, 릴리약사·몸짱약사·형제약사 BQ10, 봄약사 베르베린 MS, 약사피셜 써큐·리버덱스, 약사임당 리버덱스, 마이약사 VS 공구) + 아이허브 #0124·#0125 + 누락분(11/11 VS 3pk 1·11/19 약들약 리버덱스 3개묶음 1), 저장키 v40 + BUILD 20261127-01 재시드 -->
@@ -453,10 +454,10 @@
 
 <script src="./재고 관리 보드_files/xlsx.full.min.js.download"></script>
 <script>
-const KEY = 'inventory_board_v42';
+const KEY = 'inventory_board_v43';
 // 파일 내용이 바뀔 때마다 갱신. 저장된 스탬프와 다르면 무조건 재시드하므로
 // 같은 저장키로 파일을 다시 배포해도 옛 데이터가 남지 않음.
-const BUILD = '20261127-03';
+const BUILD = '20261204-01';
 const HKEY = 'inventory_history_v1';
 const AKEY = 'inventory_applied_orders_v1';
 let items = [];
@@ -482,17 +483,17 @@ function seed() {
   // 원가 = COST_TABLE 단위원가(USD), 제품 원가만 (배송비 제외)
   const P = (name, sku, brand, stock, cost) => ({ id: uid(), name, sku, brand, category: 'Supplement', stock, safety: 0, price: 0, cost });
   items = [
-    P('Berberine Phytosome with R-lipoic Acid', 'YDY-PHYTOSOME', 'YDY', 36788, 15.99),
-    P('All Active BQ10 with Quatrefolic®', 'YDY-BQ10', 'YDY', 1715, 16.49),
-    P('Chelated Magnesium with K2', 'YDY-MAGDUO-K2', 'YDY', 3718, 9.99),
-    P('NAD+ Tri-complex', 'YDY-NAD', 'YDY', 3342, 17.99),
-    P('Circu-Pycnogenol®', 'YDY-CIRCU', 'YDY', 5790, 22.99),
-    P('Liver-Dex', 'YDY-LIVER-DEX', 'YDY', 18344, 18.99),
+    P('Berberine Phytosome with R-lipoic Acid', 'YDY-PHYTOSOME', 'YDY', 35228, 15.99),
+    P('All Active BQ10 with Quatrefolic®', 'YDY-BQ10', 'YDY', 1500, 16.49),
+    P('Chelated Magnesium with K2', 'YDY-MAGDUO-K2', 'YDY', 3764, 9.99),
+    P('NAD+ Tri-complex', 'YDY-NAD', 'YDY', 563, 17.99),
+    P('Circu-Pycnogenol®', 'YDY-CIRCU', 'YDY', 5683, 22.99),
+    P('Liver-Dex', 'YDY-LIVER-DEX', 'YDY', 18017, 18.99),
     P('Calcium Magnesium DK', 'YDY-CALMAG-DK', 'YDY', 5852, 0),  // 11/27 신규 입고 — 원가 미정
     P('Berberine Alpha', 'MY-BERB-ALPHA', 'Mylabs', 37, 8.46),
-    P('Berberine MS', 'MY-BERB-MS', 'Mylabs', 3630, 11.8),
-    P('VS Formula Prime', 'MY-VS-PRIME', 'Mylabs', 6553, 5.19),
-    P('Mag Up', 'MY-MAGUP', 'Mylabs', 2733, 5.9),
+    P('Berberine MS', 'MY-BERB-MS', 'Mylabs', 3555, 11.8),
+    P('VS Formula Prime', 'MY-VS-PRIME', 'Mylabs', 6368, 5.19),
+    P('Mag Up', 'MY-MAGUP', 'Mylabs', 2717, 5.9),
   ];
   // ── 주별 출고 이력 백필 (재고 변경과 함께 자동 기록) ──
   const bySku = {}; items.forEach(it => bySku[it.sku] = it);
@@ -862,6 +863,38 @@ function seed() {
   H('MY-VS-PRIME', W23, 24, 6577, 6553, '11/24 아이허브 #0125');
   H('MY-MAGUP', W23, 4, 2737, 2733, '11/21–11/27 스마트스토어 판매(1pk 4)');
   HI('YDY-CALMAG-DK', W23, 5852, 0, 5852, '11/27 신규 입고 +5,852 (Calcium Magnesium DK)');
+  // 11/27 재고 실사(최종) 반영 — 보드 수치를 실사 수치로 재설정
+  HI('YDY-PHYTOSOME', W23, 249, 36788, 37037, '11/27 재고 실사 반영 (보드 36,788 → 실사 37,037, +249)');
+  HI('YDY-BQ10', W23, 9, 1715, 1724, '11/27 재고 실사 반영 (보드 1,715 → 실사 1,724, +9)');
+  HI('YDY-MAGDUO-K2', W23, 123, 3718, 3841, '11/27 재고 실사 반영 (보드 3,718 → 실사 3,841, +123)');
+  HI('YDY-NAD', W23, 42, 3342, 3384, '11/27 재고 실사 반영 (보드 3,342 → 실사 3,384, +42)');
+  H('YDY-CIRCU', W23, 88, 5790, 5702, '11/27 재고 실사 반영 (보드 5,790 → 실사 5,702, -88)');
+  H('YDY-LIVER-DEX', W23, 116, 18344, 18228, '11/27 재고 실사 반영 (보드 18,344 → 실사 18,228, -116)');
+  HI('MY-BERB-MS', W23, 21, 3630, 3651, '11/27 재고 실사 반영 (보드 3,630 → 실사 3,651, +21)');
+  H('MY-VS-PRIME', W23, 171, 6553, 6382, '11/27 재고 실사 반영 (보드 6,553 → 실사 6,382, -171)');
+  H('MY-MAGUP', W23, 15, 2733, 2718, '11/27 재고 실사 반영 (보드 2,733 → 실사 2,718, -15)');
+  const W24 = new Date('2026-12-04T18:00:00').getTime();  // 12월 1주차 11/28–12/4
+  H('YDY-PHYTOSOME', W24, 1419, 37037, 35618, '11/28–12/4 스마트스토어 공구 판매(고약사: 6개묶음 17 / 김미성약사: 3개묶음 117·6개묶음 136 / 몸짱제니약사: 3개묶음 17·6개묶음 12 / 쀼약사: 3개묶음 5·6개묶음 2)');
+  H('YDY-PHYTOSOME', W24, 381, 35618, 35237, '11/28–12/4 스마트스토어 판매(1pk 53·2pk 53·3pk 74)');
+  H('YDY-PHYTOSOME', W24, 9, 35237, 35228, '12월1주차 이벤트 출고 (세일즈 무관)');
+  H('YDY-BQ10', W24, 189, 1724, 1535, '11/28–12/4 스마트스토어 공구 판매(형제약사: 3개묶음 23·6개묶음 20)');
+  H('YDY-BQ10', W24, 29, 1535, 1506, '11/28–12/4 스마트스토어 판매(1pk 13·2pk 2·3pk 4)');
+  H('YDY-BQ10', W24, 6, 1506, 1500, '12월1주차 이벤트 출고 (세일즈 무관)');
+  H('YDY-MAGDUO-K2', W24, 66, 3841, 3775, '11/28–12/4 스마트스토어 공구 판매(약사피셜: 3개묶음 2·6개묶음 10)');
+  H('YDY-MAGDUO-K2', W24, 11, 3775, 3764, '11/28–12/4 스마트스토어 판매(2pk 1·3pk 3)');
+  H('YDY-NAD', W24, 2796, 3384, 588, '11/28–12/4 스마트스토어 공구 판매(약들약: 6개묶음 466)');
+  H('YDY-NAD', W24, 25, 588, 563, '11/28–12/4 스마트스토어 판매(1pk 5·2pk 4·3pk 4)');
+  H('YDY-CIRCU', W24, 15, 5702, 5687, '11/28–12/4 스마트스토어 공구 판매(약사피셜: 3개묶음 3·6개묶음 1)');
+  H('YDY-CIRCU', W24, 4, 5687, 5683, '11/28–12/4 스마트스토어 판매(1pk 1·3pk 1)');
+  H('YDY-LIVER-DEX', W24, 138, 18228, 18090, '11/28–12/4 스마트스토어 공구 판매(약사임당: 3개묶음 2 / 약사피셜: 3개묶음 24·6개묶음 10)');
+  H('YDY-LIVER-DEX', W24, 67, 18090, 18023, '11/28–12/4 스마트스토어 판매(1pk 20·2pk 16·3pk 5)');
+  H('YDY-LIVER-DEX', W24, 6, 18023, 18017, '12월1주차 이벤트 출고 (세일즈 무관)');
+  H('MY-BERB-MS', W24, 72, 3651, 3579, '11/28–12/4 스마트스토어 공구 판매(봄약사: 3개묶음 12·6개묶음 6)');
+  H('MY-BERB-MS', W24, 14, 3579, 3565, '11/28–12/4 스마트스토어 판매(1pk 5·3pk 3)');
+  H('MY-BERB-MS', W24, 10, 3565, 3555, '12월1주차 이벤트 출고 (세일즈 무관)');
+  H('MY-VS-PRIME', W24, 8, 6382, 6374, '11/28–12/4 스마트스토어 판매(1pk 5·3pk 1)');
+  H('MY-VS-PRIME', W24, 6, 6374, 6368, '11/29·12/2 11번가 판매(3pk 2)');
+  H('MY-MAGUP', W24, 1, 2718, 2717, '11/28–12/4 스마트스토어 판매(1pk 1)');
   history.sort((a,b) => b.ts - a.ts);  // 최신순
   save(); saveHistory();
   try { localStorage.setItem(KEY + '_build', BUILD); } catch(e){}
